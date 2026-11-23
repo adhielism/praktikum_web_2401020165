@@ -3,7 +3,11 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BukuController;
 
+// ============================================
+// PERTEMUAN 1 & 2
+// ============================================
 Route::get('/', function () {
     return view('welcome');
 });
@@ -30,9 +34,10 @@ Route::get('/latihan-php', function () {
     return view('latihan-php', compact('nama', 'nilai', 'rataRata', 'status'));
 });
 
-/* ============================================
-   PERTEMUAN 3 (DISEMBUNYIKAN KARENA BENTROK)
-   ============================================
+// ============================================
+// PERTEMUAN 3 (DISEMBUNYIKAN KARENA BENTROK)
+// ============================================
+/*
 Route::get('/mahasiswa/create', function () {
     return view('mahasiswa-form');
 })->name('mahasiswa.create');
@@ -65,12 +70,12 @@ Route::post('/mahasiswa/store', function (\Illuminate\Http\Request $request) {
 
     return view('mahasiswa-hasil', ['data' => $validated]);
 })->name('mahasiswa.store');
-============================================
 */
 
-/* ============================================
-   PERTEMUAN 5 (DISEMBUNYIKAN SEMENTARA)
-   ============================================
+// ============================================
+// PERTEMUAN 5 (DISEMBUNYIKAN SEMENTARA)
+// ============================================
+/*
 Route::get('/mahasiswa', function () {
     try {
         $dsn = 'mysql:host=' . env('DB_HOST') . ';port=' . env('DB_PORT') . ';dbname=' . env('DB_DATABASE') . ';charset=utf8mb4';
@@ -130,11 +135,10 @@ Route::get('/mahasiswa/{nim}', function ($nim) {
         ]);
     }
 })->name('mahasiswa.show');
-============================================
 */
 
 // ============================================
-// PERTEMUAN 7: READ, SEARCH, FILTER (GET)
+// PERTEMUAN 6 & 7 (CRUD MAHASISWA - PDO)
 // ============================================
 Route::get('/mahasiswa', function (Request $request) {
     $kataKunci = trim((string) $request->query('q', ''));
@@ -179,9 +183,6 @@ Route::get('/mahasiswa', function (Request $request) {
     }
 })->name('mahasiswa.index');
 
-// ============================================
-// PERTEMUAN 7: CREATE (POST)
-// ============================================
 Route::post('/mahasiswa', function (Request $request) {
     $data = $request->validate([
         'nim' => ['required', 'string', 'max:20'],
@@ -210,9 +211,6 @@ Route::post('/mahasiswa', function (Request $request) {
     }
 })->name('mahasiswa.store');
 
-// ============================================
-// PERTEMUAN 7: EDIT FORM (GET)
-// ============================================
 Route::get('/mahasiswa/{id}/edit', function (int $id) {
     try {
         $pdo = DB::connection()->getPdo();
@@ -235,9 +233,6 @@ Route::get('/mahasiswa/{id}/edit', function (int $id) {
     }
 })->name('mahasiswa.edit');
 
-// ============================================
-// PERTEMUAN 7: UPDATE (PUT)
-// ============================================
 Route::put('/mahasiswa/{id}', function (Request $request, int $id) {
     $data = $request->validate([
         'nim' => ['required', 'string', 'max:20'],
@@ -269,9 +264,6 @@ Route::put('/mahasiswa/{id}', function (Request $request, int $id) {
     }
 })->name('mahasiswa.update');
 
-// ============================================
-// PERTEMUAN 7: DELETE (DELETE)
-// ============================================
 Route::delete('/mahasiswa/{id}', function (int $id) {
     try {
         $pdo = DB::connection()->getPdo();
@@ -288,3 +280,16 @@ Route::delete('/mahasiswa/{id}', function (int $id) {
         return redirect()->route('mahasiswa.index')->with('gagal', 'Data gagal dihapus. Periksa relasi atau koneksi.');
     }
 })->name('mahasiswa.destroy');
+
+// ============================================
+// PERTEMUAN 9 (DISEMBUNYIKAN SEMENTARA)
+// ============================================
+/*
+Route::get('/buku', [BukuController::class, 'index']);
+Route::get('/buku/{kode}', [BukuController::class, 'show']);
+*/
+
+// ============================================
+// PERTEMUAN 10 (CRUD BUKU - ELOQUENT)
+// ============================================
+Route::resource('buku', BukuController::class)->except('show');
