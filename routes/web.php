@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -304,7 +305,7 @@ Route::get('/buku-mvc', function () {
 Route::get('/buku-mvc/{kode}', function ($kode) {
     $buku = [
         ['kode' => 'BK001', 'judul' => 'Dasar PHP'],
-        ['kode' => 'BK002', 'judul' => 'Belajar Laravel'],kkkkkkkkkkkkkkkk
+        ['kode' => 'BK002', 'judul' => 'Belajar Laravel'],
         ['kode' => 'BK003', 'judul' => 'Logika Web'],
         ['kode' => 'BK004', 'judul' => 'Pemrograman MVC'],
     ];
@@ -324,4 +325,12 @@ Route::get('/buku-mvc/{kode}', function ($kode) {
 // ============================================
 // PERTEMUAN 10 (CRUD BUKU - ELOQUENT)
 // ============================================
-Route::resource('buku', BukuController::class)->except('show');
+// Route Autentikasi
+Route::get('/login', [LoginController::class, 'show'])->name('login');
+Route::post('/login', [LoginController::class, 'login'])->name('login.proses');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Route yang dilindungi (wajib login)
+Route::middleware('auth')->group(function () {
+    Route::resource('buku', BukuController::class)->except('show');
+});
