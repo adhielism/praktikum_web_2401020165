@@ -282,12 +282,44 @@ Route::delete('/mahasiswa/{id}', function (int $id) {
 })->name('mahasiswa.destroy');
 
 // ============================================
-// PERTEMUAN 9 (DISEMBUNYIKAN SEMENTARA)
+// PERTEMUAN 9 
 // ============================================
-/*
-Route::get('/buku', [BukuController::class, 'index']);
-Route::get('/buku/{kode}', [BukuController::class, 'show']);
-*/
+
+Route::get('/buku-mvc', function () {
+    $buku = [
+        ['kode' => 'BK001', 'judul' => 'Dasar PHP'],
+        ['kode' => 'BK002', 'judul' => 'Belajar Laravel'],
+        ['kode' => 'BK003', 'judul' => 'Logika Web'],
+        ['kode' => 'BK004', 'judul' => 'Pemrograman MVC'],
+    ];
+    $cari = request('cari', '');
+    if ($cari) {
+        $buku = array_filter($buku, function($b) use ($cari) {
+            return stripos($b['judul'], $cari) !== false;
+        });
+    }
+    return view('buku-mvc', compact('buku', 'cari'));
+});
+
+Route::get('/buku-mvc/{kode}', function ($kode) {
+    $buku = [
+        ['kode' => 'BK001', 'judul' => 'Dasar PHP'],
+        ['kode' => 'BK002', 'judul' => 'Belajar Laravel'],kkkkkkkkkkkkkkkk
+        ['kode' => 'BK003', 'judul' => 'Logika Web'],
+        ['kode' => 'BK004', 'judul' => 'Pemrograman MVC'],
+    ];
+    $detail = null;
+    foreach ($buku as $b) {
+        if ($b['kode'] === $kode) {
+            $detail = $b;
+            break;
+        }
+    }
+    if (!$detail) {
+        abort(404);
+    }
+    return view('buku-mvc-detail', compact('detail'));
+});
 
 // ============================================
 // PERTEMUAN 10 (CRUD BUKU - ELOQUENT)
