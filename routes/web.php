@@ -332,5 +332,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Route yang dilindungi (wajib login)
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+    // Semua role (Admin & Pembaca) bisa melihat daftar
+    Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+    
+    // Hanya Admin yang bisa akses fungsi tulis (create, store, edit, update, destroy)
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)->except(['index', 'show']);
+    });
 });
