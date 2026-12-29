@@ -6,6 +6,8 @@
 | Admin (petugas lab) | Daftar buku sulit ditelusuri | Cari judul dan filter kategori; tetap bisa tambah/ubah/hapus |
 | Pembaca (mahasiswa) | Tidak cepat menemukan buku | Cari dan filter tanpa akses fungsi tulis |
 
+Batasan rancangan: menggunakan HTML dan kontrol browser standar tanpa CSS, satu aplikasi/repository individu dilanjutkan dari Modul 12, tidak menambah fitur peminjaman atau tabel baru, dan implementasi Modul 14 direncanakan pada branch `praktik/filter-buku`.
+
 ## 2. Matriks hak akses
 | Fitur | Admin | Pembaca |
 |---|---|---|
@@ -40,10 +42,12 @@
 5. Diberikan akun pembaca; ketika mengetik URL /buku/create; maka muncul 403.
 6. Diberikan cari lebih dari 100 karakter atau kategori_id yang tidak ada; maka ditolak validasi dan data tidak berubah.
 
-## 7. Konsultasi (isi setelah bertemu)
-- Tanggal / dengan siapa: ...
-- Komentar yang diberikan: ...
-- Revisi: sebelum ... -> sesudah ...
+## 7. Konsultasi dan Revisi Rancangan
+- Tanggal / dengan siapa: 29 Desember 2026 / Sholaudin Putra Akbar (2401020137) — diskusi/peer review rancangan.
+- Komentar yang diberikan: `wireframe-admin.html` belum menampilkan tautan "Tambah Buku" seperti yang tertulis pada Kriteria Penerimaan #2, kedua wireframe perlu diberi catatan eksplisit bahwa tampilannya hanya rancangan (bukan program berjalan), serta batasan rancangan dan rencana branch Modul 14 sebaiknya dicantumkan.
+- Revisi:
+  - Sebelum: `wireframe-admin.html` tanpa tautan "Tambah Buku", kedua wireframe tanpa label keterangan rancangan, dan `rancangan.md` belum mencantumkan batasan rancangan serta rencana branch `praktik/filter-buku`.
+  - Sesudah: Menambahkan `<p><a href="#">Tambah Buku</a></p>` pada `wireframe-admin.html`, menambahkan catatan label rancangan pada `wireframe-admin.html` dan `wireframe-pembaca.html`, serta menambahkan batasan rancangan dan rencana branch `praktik/filter-buku` pada `rancangan.md`.
 
 ## 8. Repository
 https://github.com/adhielism/praktikum_web_2401020165
